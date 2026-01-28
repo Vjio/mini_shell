@@ -1,0 +1,46 @@
+make -C ../src UTIL_PATH=/media/victor/extra_space/assignment-mini-shell/tests/../util clean
+make[1]: Entering directory '/media/victor/extra_space/assignment-mini-shell/src'
+rm -f ../src.zip
+rm -rf main.o cmd.o utils.o /media/victor/extra_space/assignment-mini-shell/tests/../util/parser/parser.tab.o /media/victor/extra_space/assignment-mini-shell/tests/../util/parser/parser.yy.o mini-shell *~
+make[1]: Leaving directory '/media/victor/extra_space/assignment-mini-shell/src'
+make clean
+make[1]: Entering directory '/media/victor/extra_space/assignment-mini-shell/tests'
+rm -f *~
+make[1]: Leaving directory '/media/victor/extra_space/assignment-mini-shell/tests'
+make -i SRC_PATH=../src
+make[1]: Entering directory '/media/victor/extra_space/assignment-mini-shell/tests'
+make -C ../src UTIL_PATH=/media/victor/extra_space/assignment-mini-shell/tests/../util CPPFLAGS=-I/media/victor/extra_space/assignment-mini-shell/tests/../src
+make[2]: Entering directory '/media/victor/extra_space/assignment-mini-shell/src'
+make -C /media/victor/extra_space/assignment-mini-shell/tests/../util/parser/
+make[3]: Entering directory '/media/victor/extra_space/assignment-mini-shell/util/parser'
+gcc  -c parser.tab.c
+gcc  -c parser.yy.c
+g++  -o UseParser UseParser.o parser.tab.o parser.yy.o
+g++  -o DisplayStructure DisplayStructure.o parser.tab.o parser.yy.o
+g++  -o CUseParser CUseParser.o parser.tab.o parser.yy.o
+make[3]: Leaving directory '/media/victor/extra_space/assignment-mini-shell/util/parser'
+gcc -g -Wall -I/media/victor/extra_space/assignment-mini-shell/tests/../src  -c -o main.o main.c
+gcc -g -Wall -I/media/victor/extra_space/assignment-mini-shell/tests/../src  -c -o cmd.o cmd.c
+cmd.c:203:13: warning: ‘run_on_pipe’ defined but not used [-Wunused-function]
+  203 | static bool run_on_pipe(command_t *cmd1, command_t *cmd2, int level,
+      |             ^~~~~~~~~~~
+cmd.c:192:13: warning: ‘run_in_parallel’ defined but not used [-Wunused-function]
+  192 | static bool run_in_parallel(command_t *cmd1, command_t *cmd2, int level,
+      |             ^~~~~~~~~~~~~~~
+cmd.c:35:12: warning: ‘shell_exit’ defined but not used [-Wunused-function]
+   35 | static int shell_exit(void)
+      |            ^~~~~~~~~~
+gcc -g -Wall -I/media/victor/extra_space/assignment-mini-shell/tests/../src  -c -o utils.o utils.c
+gcc -g -Wall main.o cmd.o utils.o /media/victor/extra_space/assignment-mini-shell/tests/../util/parser/parser.tab.o /media/victor/extra_space/assignment-mini-shell/tests/../util/parser/parser.yy.o -o mini-shell
+make[2]: Leaving directory '/media/victor/extra_space/assignment-mini-shell/src'
+make[1]: Leaving directory '/media/victor/extra_space/assignment-mini-shell/tests'
+SRC_PATH=../src ./run_all.sh
+
+                         = Testing - mini-shell =
+
+01) Testing commands without arguments......................passed  [03/100]
+02) Testing commands with arguments.........................passed  [02/100]
+03) Testing simple redirect operators.......................passed  [05/100]
+04) Testing append redirect operators.......................passed  [05/100]
+05) Testing current directory...............................passed  [05/100]
+06) Testing conditional operators...........................failed  [ 0/100]
